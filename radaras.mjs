@@ -45,6 +45,7 @@ function lastChange(b, date) {
   const events = [
     ...specialRanges(b).map((r) => addDays(r.to, 1)),
     ...(b.notices || []).flatMap((n) => [n?.from, n?.to && addDays(n.to, 1)]),
+    ...(b.seasons || []).flatMap((s) => [s?.from, s?.to && addDays(s.to, 1)]),
   ].filter((x) => x && x <= date);
   return [commit, ...events].sort().pop();
 }
