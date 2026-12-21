@@ -9,6 +9,7 @@ import { renderSite } from './lib/site.mjs';
 import { renderKit } from './lib/kit.mjs';
 import { robotsTxt, sitemapXml, llmsTxt, faviconSvg } from './lib/seo.mjs';
 import { pingIndexNow } from './lib/indexnow.mjs';
+import { yearVisits } from './lib/visits.mjs';
 import { notFoundPage, webManifest, vCard, securityTxt } from './lib/extras.mjs';
 import { specialRanges, addDays } from './lib/special.mjs';
 
@@ -101,6 +102,7 @@ async function main() {
   const b = loadBusiness(slug);
   const r = check(b, today(b.timezone));
   const draft = flags.includes('--draft');
+  if (cmd === 'build' || cmd === 'all') b.visits = await yearVisits(b, today(b.timezone));
 
   switch (cmd) {
     case 'check':
